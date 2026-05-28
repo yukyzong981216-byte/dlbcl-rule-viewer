@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DLBCL 推荐规则查看器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">冻结规则骨架</p>
+        <h1>DLBCL 推荐规则查看器</h1>
+        <p class="subtitle">用于查看冻结医学逻辑、待补证据缺口和人工复核点的静态原型。</p>
+      </div>
+      <div class="status-stack" aria-label="数据状态">
+        <span class="badge badge-frozen">冻结医学逻辑</span>
+        <span class="status" id="dataStatus">正在加载本地数据</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="filters" aria-label="规则筛选">
+        <label>
+          搜索
+          <input id="searchFilter" type="search" placeholder="marker、任务、区域、例外分支..." />
+        </label>
+
+        <label>
+          内容区块
+          <select id="sectionFilter"></select>
+        </label>
+
+        <label>
+          区域
+          <select id="regionFilter"></select>
+        </label>
+
+        <label>
+          任务
+          <select id="taskFilter"></select>
+        </label>
+
+        <label>
+          marker 分层
+          <select id="tierFilter"></select>
+        </label>
+
+        <label>
+          例外分支
+          <select id="branchFilter"></select>
+        </label>
+
+        <fieldset>
+          <legend>状态标签</legend>
+          <label class="check">
+            <input type="checkbox" value="frozen" checked />
+            冻结医学逻辑
+          </label>
+          <label class="check">
+            <input type="checkbox" value="gap" checked />
+            待补证据缺口
+          </label>
+          <label class="check">
+            <input type="checkbox" value="review" checked />
+            需要人工复核
+          </label>
+        </fieldset>
+
+        <button class="ghost-button" id="resetFilters" type="button">重置筛选</button>
+      </aside>
+
+      <section class="content">
+        <section class="summary-band" aria-label="规则查看概览">
+          <div>
+            <strong id="visibleCount">0</strong>
+            可见卡片
+          </div>
+          <div>
+            <strong id="markerCount">0</strong>
+            marker
+          </div>
+          <div>
+            <strong>8</strong>
+            冻结区域
+          </div>
+          <div>
+            <strong>4 + 5</strong>
+            任务与例外分支
+          </div>
+        </section>
+
+        <section id="cardsRoot" class="section-stack" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
